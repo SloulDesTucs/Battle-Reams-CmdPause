@@ -1,0 +1,714 @@
+{
+  "version": "single-player-pause",
+  "original_sha256": "bc0e026e906faab266a58d2f02d5015f4a21937c6a0669d934b53d21836701f0",
+  "patched_sha256": "3aeeed63d9f08d8dd9262d33cf878f1d999ab0e8d1a16c5e09d49afadf88d98c",
+  "patches": [
+    {
+      "address": 4451143,
+      "offset": 256839,
+      "original": "e84b5f1600",
+      "patched": "e8a4322700",
+      "purpose": "Allow paused UI input in 0043eb41 (single-player only)"
+    },
+    {
+      "address": 4451219,
+      "offset": 256915,
+      "original": "e8ff5e1600",
+      "patched": "e858322700",
+      "purpose": "Allow paused UI input in 0043eb8d (single-player only)"
+    },
+    {
+      "address": 4451300,
+      "offset": 256996,
+      "original": "e8ae5e1600",
+      "patched": "e807322700",
+      "purpose": "Allow paused UI input in 0043ebd9 (single-player only)"
+    },
+    {
+      "address": 4451593,
+      "offset": 257289,
+      "original": "e8895d1600",
+      "patched": "e8e2302700",
+      "purpose": "Allow paused UI input in 0043ed03 (single-player only)"
+    },
+    {
+      "address": 4451663,
+      "offset": 257359,
+      "original": "e8435d1600",
+      "patched": "e89c302700",
+      "purpose": "Allow paused UI input in 0043ed49 (single-player only)"
+    },
+    {
+      "address": 4452150,
+      "offset": 257846,
+      "original": "e85c5b1600",
+      "patched": "e8b52e2700",
+      "purpose": "Allow paused UI input in 0043ef30 (single-player only)"
+    },
+    {
+      "address": 4452835,
+      "offset": 258531,
+      "original": "e8af581600",
+      "patched": "e8082c2700",
+      "purpose": "Allow paused UI input in 0043f1d7 (single-player only)"
+    },
+    {
+      "address": 4453588,
+      "offset": 259284,
+      "original": "e8be551600",
+      "patched": "e817292700",
+      "purpose": "Allow paused UI input in 0043f4c6 (single-player only)"
+    },
+    {
+      "address": 4453809,
+      "offset": 259505,
+      "original": "e8e1541600",
+      "patched": "e83a282700",
+      "purpose": "Allow paused UI input in 0043f5ac (single-player only)"
+    },
+    {
+      "address": 4453838,
+      "offset": 259534,
+      "original": "e8c4541600",
+      "patched": "e81d282700",
+      "purpose": "Allow paused UI input in 0043f5c9 (single-player only)"
+    },
+    {
+      "address": 4453868,
+      "offset": 259564,
+      "original": "e8a6541600",
+      "patched": "e8ff272700",
+      "purpose": "Allow paused UI input in 0043f5e6 (single-player only)"
+    },
+    {
+      "address": 4453926,
+      "offset": 259622,
+      "original": "e86c541600",
+      "patched": "e8c5272700",
+      "purpose": "Allow paused UI input in 0043f621 (single-player only)"
+    },
+    {
+      "address": 4453976,
+      "offset": 259672,
+      "original": "e83a541600",
+      "patched": "e893272700",
+      "purpose": "Allow paused UI input in 0043f64c (single-player only)"
+    },
+    {
+      "address": 4454123,
+      "offset": 259819,
+      "original": "e8a7531600",
+      "patched": "e800272700",
+      "purpose": "Allow paused UI input in 0043f6e0 (single-player only)"
+    },
+    {
+      "address": 4455226,
+      "offset": 260922,
+      "original": "e8584f1600",
+      "patched": "e8b1222700",
+      "purpose": "Allow paused UI input in 0043fb2f (single-player only)"
+    },
+    {
+      "address": 5063397,
+      "offset": 869093,
+      "original": "e8ad070d00",
+      "patched": "e806db1d00",
+      "purpose": "Allow paused UI input in 004d42c1 (single-player only)"
+    },
+    {
+      "address": 5063777,
+      "offset": 869473,
+      "original": "e831060d00",
+      "patched": "e88ad91d00",
+      "purpose": "Allow paused UI input in 004d444e (single-player only)"
+    },
+    {
+      "address": 5064300,
+      "offset": 869996,
+      "original": "e826040d00",
+      "patched": "e87fd71d00",
+      "purpose": "Allow paused UI input in 004d465b (single-player only)"
+    },
+    {
+      "address": 5065053,
+      "offset": 870749,
+      "original": "e835010d00",
+      "patched": "e88ed41d00",
+      "purpose": "Allow paused UI input in 004d4913 (single-player only)"
+    },
+    {
+      "address": 5066752,
+      "offset": 872448,
+      "original": "e892fa0c00",
+      "patched": "e8ebcd1d00",
+      "purpose": "Allow paused UI input in 004d4fe7 (single-player only)"
+    },
+    {
+      "address": 4451957,
+      "offset": 257653,
+      "original": "e854dd0000",
+      "patched": "e88a2f2700",
+      "purpose": "Preserve mouse input on pause (single-player only)"
+    },
+    {
+      "address": 4449070,
+      "offset": 254766,
+      "original": "e864671600",
+      "patched": "e8bd3a2700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449495,
+      "offset": 255191,
+      "original": "e8bb651600",
+      "patched": "e814392700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449519,
+      "offset": 255215,
+      "original": "e8a3651600",
+      "patched": "e8fc382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449544,
+      "offset": 255240,
+      "original": "e88a651600",
+      "patched": "e8e3382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449569,
+      "offset": 255265,
+      "original": "e871651600",
+      "patched": "e8ca382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449594,
+      "offset": 255290,
+      "original": "e858651600",
+      "patched": "e8b1382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449619,
+      "offset": 255315,
+      "original": "e83f651600",
+      "patched": "e898382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449644,
+      "offset": 255340,
+      "original": "e826651600",
+      "patched": "e87f382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449669,
+      "offset": 255365,
+      "original": "e80d651600",
+      "patched": "e866382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449694,
+      "offset": 255390,
+      "original": "e8f4641600",
+      "patched": "e84d382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449719,
+      "offset": 255415,
+      "original": "e8db641600",
+      "patched": "e834382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449744,
+      "offset": 255440,
+      "original": "e8c2641600",
+      "patched": "e81b382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449769,
+      "offset": 255465,
+      "original": "e8a9641600",
+      "patched": "e802382700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449794,
+      "offset": 255490,
+      "original": "e890641600",
+      "patched": "e8e9372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449819,
+      "offset": 255515,
+      "original": "e877641600",
+      "patched": "e8d0372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449844,
+      "offset": 255540,
+      "original": "e85e641600",
+      "patched": "e8b7372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449869,
+      "offset": 255565,
+      "original": "e845641600",
+      "patched": "e89e372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449894,
+      "offset": 255590,
+      "original": "e82c641600",
+      "patched": "e885372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449919,
+      "offset": 255615,
+      "original": "e813641600",
+      "patched": "e86c372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449944,
+      "offset": 255640,
+      "original": "e8fa631600",
+      "patched": "e853372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449969,
+      "offset": 255665,
+      "original": "e8e1631600",
+      "patched": "e83a372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4449994,
+      "offset": 255690,
+      "original": "e8c8631600",
+      "patched": "e821372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450019,
+      "offset": 255715,
+      "original": "e8af631600",
+      "patched": "e808372700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450044,
+      "offset": 255740,
+      "original": "e896631600",
+      "patched": "e8ef362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450069,
+      "offset": 255765,
+      "original": "e87d631600",
+      "patched": "e8d6362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450094,
+      "offset": 255790,
+      "original": "e864631600",
+      "patched": "e8bd362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450119,
+      "offset": 255815,
+      "original": "e84b631600",
+      "patched": "e8a4362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450144,
+      "offset": 255840,
+      "original": "e832631600",
+      "patched": "e88b362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450169,
+      "offset": 255865,
+      "original": "e819631600",
+      "patched": "e872362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450194,
+      "offset": 255890,
+      "original": "e800631600",
+      "patched": "e859362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450219,
+      "offset": 255915,
+      "original": "e8e7621600",
+      "patched": "e840362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450244,
+      "offset": 255940,
+      "original": "e8ce621600",
+      "patched": "e827362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450269,
+      "offset": 255965,
+      "original": "e8b5621600",
+      "patched": "e80e362700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450294,
+      "offset": 255990,
+      "original": "e89c621600",
+      "patched": "e8f5352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450319,
+      "offset": 256015,
+      "original": "e883621600",
+      "patched": "e8dc352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450344,
+      "offset": 256040,
+      "original": "e86a621600",
+      "patched": "e8c3352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450369,
+      "offset": 256065,
+      "original": "e851621600",
+      "patched": "e8aa352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450394,
+      "offset": 256090,
+      "original": "e838621600",
+      "patched": "e891352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450419,
+      "offset": 256115,
+      "original": "e81f621600",
+      "patched": "e878352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450452,
+      "offset": 256148,
+      "original": "e8fe611600",
+      "patched": "e857352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450477,
+      "offset": 256173,
+      "original": "e8e5611600",
+      "patched": "e83e352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450502,
+      "offset": 256198,
+      "original": "e8cc611600",
+      "patched": "e825352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450527,
+      "offset": 256223,
+      "original": "e8b3611600",
+      "patched": "e80c352700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450552,
+      "offset": 256248,
+      "original": "e89a611600",
+      "patched": "e8f3342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450577,
+      "offset": 256273,
+      "original": "e881611600",
+      "patched": "e8da342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450602,
+      "offset": 256298,
+      "original": "e868611600",
+      "patched": "e8c1342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450627,
+      "offset": 256323,
+      "original": "e84f611600",
+      "patched": "e8a8342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450652,
+      "offset": 256348,
+      "original": "e836611600",
+      "patched": "e88f342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450677,
+      "offset": 256373,
+      "original": "e81d611600",
+      "patched": "e876342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450702,
+      "offset": 256398,
+      "original": "e804611600",
+      "patched": "e85d342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450727,
+      "offset": 256423,
+      "original": "e8eb601600",
+      "patched": "e844342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450752,
+      "offset": 256448,
+      "original": "e8d2601600",
+      "patched": "e82b342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450777,
+      "offset": 256473,
+      "original": "e8b9601600",
+      "patched": "e812342700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450802,
+      "offset": 256498,
+      "original": "e8a0601600",
+      "patched": "e8f9332700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450827,
+      "offset": 256523,
+      "original": "e887601600",
+      "patched": "e8e0332700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450854,
+      "offset": 256550,
+      "original": "e86c601600",
+      "patched": "e8c5332700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4450903,
+      "offset": 256599,
+      "original": "e83b601600",
+      "patched": "e894332700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4451005,
+      "offset": 256701,
+      "original": "e8d55f1600",
+      "patched": "e82e332700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4451092,
+      "offset": 256788,
+      "original": "e87e5f1600",
+      "patched": "e8d7322700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4451120,
+      "offset": 256816,
+      "original": "e8625f1600",
+      "patched": "e8bb322700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4451424,
+      "offset": 257120,
+      "original": "e8325e1600",
+      "patched": "e88b312700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4451560,
+      "offset": 257256,
+      "original": "e8aa5d1600",
+      "patched": "e803312700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4451994,
+      "offset": 257690,
+      "original": "e8f85b1600",
+      "patched": "e8512f2700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4452250,
+      "offset": 257946,
+      "original": "e8f85a1600",
+      "patched": "e8512e2700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4452806,
+      "offset": 258502,
+      "original": "e8cc581600",
+      "patched": "e8252c2700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4452930,
+      "offset": 258626,
+      "original": "e850581600",
+      "patched": "e8a92b2700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4452952,
+      "offset": 258648,
+      "original": "e83a581600",
+      "patched": "e8932b2700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4453550,
+      "offset": 259246,
+      "original": "e8e4551600",
+      "patched": "e83d292700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4453755,
+      "offset": 259451,
+      "original": "e817551600",
+      "patched": "e870282700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4453782,
+      "offset": 259478,
+      "original": "e8fc541600",
+      "patched": "e855282700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4454997,
+      "offset": 260693,
+      "original": "e83d501600",
+      "patched": "e896232700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4455021,
+      "offset": 260717,
+      "original": "e825501600",
+      "patched": "e87e232700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4455046,
+      "offset": 260742,
+      "original": "e80c501600",
+      "patched": "e865232700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4455071,
+      "offset": 260767,
+      "original": "e8f34f1600",
+      "patched": "e84c232700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4455096,
+      "offset": 260792,
+      "original": "e8da4f1600",
+      "patched": "e833232700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4455121,
+      "offset": 260817,
+      "original": "e8c14f1600",
+      "patched": "e81a232700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4455146,
+      "offset": 260842,
+      "original": "e8a84f1600",
+      "patched": "e801232700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 4455171,
+      "offset": 260867,
+      "original": "e88f4f1600",
+      "patched": "e8e8222700",
+      "purpose": "Allow command hotkey while paused (single-player only)"
+    },
+    {
+      "address": 7020016,
+      "offset": 2825712,
+      "original": "0000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "9c833d348771000075049d31c0c39de9932cefff9c833d348771000075029dc39de9b8add9ff",
+      "purpose": "Multiplayer-aware pause/input gates"
+    },
+    {
+      "address": 4194824,
+      "offset": 520,
+      "original": "e80d2b00",
+      "patched": "160e2b00",
+      "purpose": "Map pause gate code"
+    }
+  ]
+}

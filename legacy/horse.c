@@ -1,0 +1,71 @@
+/* Only replaces Call Horse's search call at 0x531784. The original ability
+   still owns stamina, animation, conversion, movement and horse accounting. */
+typedef unsigned int u32;
+#define THIS __attribute__((thiscall))
+#define STD __attribute__((stdcall))
+#ifdef HORSE_TEST
+extern u32 test_network,test_mode;
+#define NETWORK test_network
+#define MODE test_mode
+extern void *horse_test_api(u32);
+extern void *horse_test_map;
+#define MAP horse_test_map
+#define API(a,t) ((t)horse_test_api(a))
+#else
+#define NETWORK (*(volatile u32*)0x718734)
+#define MAP (*(void **)0x715924)
+#define API(a,t) ((t)(a))
+#endif
+typedef void *(THIS *Search)(void *,u32,float,float,float,u32);
+typedef void (STD *Create)(u32,u32,u32 *,float,float);
+typedef void *(*Resolve)(u32,int);
+typedef void *(THIS *PathMap)(void *,u32);
+typedef int (THIS *Reachable)(void *,float *,float *);
+static void candidate(void *path,float *from,float x,float y,float *best,float *distance) {
+ float p[3]={x,y,0},dx=x-from[0],dy=y-from[1],d=dx*dx+dy*dy;
+ if(d<*distance && API(0x47b94c,Reachable)(path,p,from)) {
+  *distance=d;best[0]=x;best[1]=y;
+ }
+}
+static int edge(float x,float y,float *best) {
+ void *map=MAP;
+ if(!map)return 0;
+ u32 w=*(u32*)((char*)map+0x56c),h=*(u32*)((char*)map+0x570);
+ if(w<8 || h<8 || w>4096 || h>4096)return 0;
+ void *path=API(0x47d4cc,PathMap)((void*)0x70d8d8,3);
+ if(!path)return 0;
+ float from[3]={x,y,0};
+ /* Boundary terrain can be water or impassable cliffs. Find the nearest
+    connected point on the outermost usable ring, moving inward if needed. */
+ for(float inset=2;inset<=32 && inset*2<w-1 && inset*2<h-1;inset+=2) {
+  float maxx=w-1-inset,maxy=h-1-inset,distance=1e30f;
+  float px=x<inset?inset:(x>maxx?maxx:x),py=y<inset?inset:(y>maxy?maxy:y);
+  candidate(path,from,inset,py,best,&distance);
+  candidate(path,from,maxx,py,best,&distance);
+  candidate(path,from,px,inset,best,&distance);
+  candidate(path,from,px,maxy,best,&distance);
+  for(float p=inset;p<=maxx;p+=2) {
+   candidate(path,from,p,inset,best,&distance);
+   candidate(path,from,p,maxy,best,&distance);
+  }
+  for(float p=inset;p<=maxy;p+=2) {
+   candidate(path,from,inset,p,best,&distance);
+   candidate(path,from,maxx,p,best,&distance);
+  }
+  if(distance<1e30f)return 1;
+ }
+ return 0;
+}
+void *THIS horse_search(void *manager,u32 owner,float x,float y,float radius,u32 flags) {
+ void *horse=API(0x46d1c5,Search)(manager,owner,x,y,radius,flags);
+ if(horse)return horse;
+ if(NETWORK)return 0; /* Never create fallback horses in network games. */
+ /* Invalid coordinates/owners and a full unit pool must fail harmlessly. */
+ if(owner>=9 || !(x>=0 && x<100000 && y>=0 && y<100000))return 0;
+ u32 id=0xffff;
+ float spawn[2];
+ if(!edge(x,y,spawn))return 0;
+ API(0x4c2b5d,Create)(81,9,&id,spawn[0],spawn[1]);
+ if(id==0xffff)return 0;
+ return API(0x40f276,Resolve)(id,0);
+}

@@ -1,0 +1,10 @@
+/build/
+/obj/
+*.exe
+*.dll
+*.obj
+*.lib
+*.bin
+*.map
+*.pdb
+__pycache__/

@@ -1,0 +1,104 @@
+Patch notes v1.17
+=================================
+- Compatibility update for Steam Zen Edition (build 27655118).
+
+Patch notes v1.16
+=====================
+- Compatibility update for Steam Zen Edition (build 26934158).
+
+Patch notes v1.15
+=====================
+This update was aimed at the Gog (Legacy) version of the game:
+
+- Added new resolution support for: 2048 × 1080, 2048 × 1152, 2560 × 1080 (ultrawide), 2560 × 1440.
+
+- When hovering the mouse cursor over a unit portrait, it now displays a pop-up on the bottom-left edge of the screen showing the unit's:
+Health points: Current / Max
+Melee damage: Amount (type)
+Ranged damage: Amount (type)
+And all resistance values, with color-coding to easily grasp what's what at a glance:
+Very high resistance: Blue
+High resistance: Green
+Medium resistance: Yellow
+Low resistance: Orange
+Very low resistance: Red
+
+- Peasants riding horses now display a small yellow dot above and to the right of their model.
+
+- Activating battle gear within a group will now turn all battle gear on, and then all battle gear off, instead of the previous system where it switched modes independently.
+
+- Newly constructed huts are now turned off by default, unless it is the first or last building of its type.
+
+
+Patch notes v1.14
+=====================
+- Compatibility update for Battle Realms: Zen Edition latest update (Steam build 26821543).
+
+
+Patch notes v1.13
+=====================
+- Fixed the zoom out of the gog (legacy) version.
+
+
+Patch notes v1.12
+=====================
+- Compatibility update for Battle Realms: Zen Edition latest update (Steam build 26821543).
+
+
+Patch notes v1.11
+=====================
+- Fix (Zen Edition): Battle Gear keybind is now responsive while the game is paused.
+
+
+
+Patch notes v1.1
+=====================
+- Fix (Zen Edition): stop, hold, force attack actions now register while the game is paused.
+
+
+Patch notes v1.09
+=====================
+- Compatible with the Zen Edition.
+
+
+Patch notes v1.08
+=====================
+- Fixed an issue where dismounting a horse could cause the game to crash.
+
+
+Patch notes v1.07
+=====================
+- Fixed a bug where it was possible to hire Arah and Garrin twice during the campaign with the ''Arah and Garin'' option from the mod.
+
+
+Patch notes v1.06
+=====================
+- Fixed a bug where team Arah and Garin would not show up on mission 8.
+
+
+Patch notes v1.05
+=====================
+- Fixed a bug where peasants would sometimes spawn from huts previously shut down.
+• New (optional) feature: Garrin can call horses from out of the map when there are no horses in the map.
+
+
+Patch notes v1.04
+=====================
+- The mod's launcher now remember the latest resolution picked, instead of each time resetting on 1680 x 1050.
+
+
+Patch notes v1.03
+=====================
+- Added an option to allow playing both Arah and Garrin mission during the Dragon's Campaign (they subsequently cohabit in all cutscenes).
+
+
+Patch notes v1.02
+=====================
+• FIXED: a crash that might happen while loading a save from a different resolution than the mod's settings.
+
+• New resolutions supported: 1600 x 900 ; 1920 x 1080 ; 1920 x 1200.
+
+Patch notes v1.01
+=====================
+- Building foundations are now visible when building in fog of war.
+- The launcher now automatically target the installation folder of Battle Realms.
