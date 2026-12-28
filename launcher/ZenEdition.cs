@@ -1,6 +1,6 @@
-﻿using System;using System.IO;using System.Collections.Generic;using System.Text.RegularExpressions;using Microsoft.Win32;
+using System;using System.IO;using System.Collections.Generic;using System.Text.RegularExpressions;using Microsoft.Win32;
 internal static class ZenEdition {
- internal const string SupportedHash="650119728b5b2c2eae21482bb1fb8c88263a5061d67954fb4e5e8cd812cde9cb";
+ internal const string SupportedHash="43e589ef4ec1f642f880ccd3a66f4b43aec1381dea956b648c26cba724a78a62";
  internal static bool IsInstalled(string folder){try{return Program.Hash(File.ReadAllBytes(Program.Exe(folder)))==SupportedHash;}catch{return false;}}
  static string Settings {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Battle Realms - CmdPause");}}
  internal static void Remember(string folder){Directory.CreateDirectory(Settings);File.WriteAllText(Path.Combine(Settings,"zen-folder.txt"),folder);}

@@ -10,9 +10,9 @@ extern void *horse_test_map;
 #define MAP horse_test_map
 #define API(a,t) ((t)horse_test_api(a))
 #else
-#define NETWORK (*(volatile u32*)(gamebase+0x4106ac))
-#define MODE (*(volatile u32*)(gamebase+0x3e1870))
-#define MAP (*(void **)(gamebase+0x41b56c))
+#define NETWORK (*(volatile u32*)(gamebase+0x4116dc))
+#define MODE (*(volatile u32*)(gamebase+0x3e28a0))
+#define MAP (*(void **)(gamebase+0x41c59c))
 __declspec(dllexport) volatile u32 gamebase=0,original_search=0;
 #define API(a,t) ((t)(gamebase+(a)-0x400000))
 #endif
@@ -23,7 +23,7 @@ typedef void *(THIS *PathMap)(void *,u32);
 typedef int (THIS *Reachable)(void *,float *,float *);
 static void candidate(void *path,float *from,float x,float y,float *best,float *distance) {
  float p[3]={x,y,0},dx=x-from[0],dy=y-from[1],d=dx*dx+dy*dy;
- if(d<*distance && API(0x5d19ca,Reachable)(path,p,from)) {
+ if(d<*distance && API(0x5d1f78,Reachable)(path,p,from)) {
   *distance=d;best[0]=x;best[1]=y;
  }
 }
@@ -32,7 +32,7 @@ static int edge(float x,float y,float *best) {
  if(!map)return 0;
  u32 w=*(u32*)((char*)map+0x56c),h=*(u32*)((char*)map+0x570);
  if(w<8 || h<8 || w>4096 || h>4096)return 0;
- void *path=API(0x5d2f61,PathMap)(API(0x813520,void*),3);
+ void *path=API(0x5d350f,PathMap)(API(0x814550,void*),3);
  if(!path)return 0;
  float from[3]={x,y,0};
  /* Boundary terrain can be water or impassable cliffs. Find the nearest
@@ -68,7 +68,7 @@ void *horse_fallback(void *ability) {
  if(owner>=9 || !(x>=0 && x<100000 && y>=0 && y<100000))return 0;
  u32 id=0xffff;float spawn[2];
  if(!edge(x,y,spawn))return 0;
- API(0x4d0c1f,Create)(81,9,&id,spawn[0],spawn[1]);
+ API(0x4d0ca6,Create)(81,9,&id,spawn[0],spawn[1]);
  if(id==0xffff)return 0;
- return API(0x4b4d53,Resolve)(id,0);
+ return API(0x4b4d84,Resolve)(id,0);
 }

@@ -2,7 +2,7 @@
 
 CmdPause is an unofficial Windows launcher that adds tactical pause and other
 options to supported installations of Battle Realms. This release supports
-Steam Zen Edition build 27655118 and the GOG Legacy build recognized by the launcher.
+Steam Zen Edition build 27734847 and the GOG Legacy build recognized by the launcher.
 
 ## Install
 

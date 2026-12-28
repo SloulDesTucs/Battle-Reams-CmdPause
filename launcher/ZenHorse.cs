@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 internal static class ZenHorse
 {
  const int Base = 0x3f000000;
- static readonly byte[][] Originals={Program.Hex("e85b520500")};
+ static readonly byte[][] Originals={Program.Hex("e882530500")};
  [DllImport("kernel32", SetLastError=true)] static extern IntPtr VirtualAllocEx(IntPtr h, IntPtr a, UIntPtr n, uint t, uint p);
  [DllImport("kernel32", SetLastError=true)] static extern bool VirtualFreeEx(IntPtr h, IntPtr a, UIntPtr n, uint t);
  [DllImport("kernel32", SetLastError=true)] static extern bool VirtualProtectEx(IntPtr h, IntPtr a, UIntPtr n, uint p, out uint old);
@@ -37,7 +37,7 @@ internal static class ZenHorse
  }
  public static void Enable(Process game) {
   game.Refresh();int gamebase=game.MainModule.BaseAddress.ToInt32();
-  int[] Sites={gamebase+0x167c1c};
+  int[] Sites={gamebase+0x1680a4};
   byte[] blob;
   using(Stream s=Assembly.GetExecutingAssembly().GetManifestResourceStream("zen-horse.bin"))
   using(BinaryReader r=new BinaryReader(s))blob=r.ReadBytes((int)s.Length);
@@ -61,7 +61,7 @@ internal static class ZenHorse
     if(!VirtualProtectEx(h,(IntPtr)(Base+rva),(UIntPtr)(uint)n,protection,out ignored))throw new Win32Exception();
    }
    Write(h,Base+16384,BitConverter.GetBytes(gamebase));
-   Write(h,Base+16388,BitConverter.GetBytes(gamebase+0x1bce7c));
+   Write(h,Base+16388,BitConverter.GetBytes(gamebase+0x1bd42b));
    if(NtSuspendProcess(h)<0)throw new IOException("Could not pause game threads to safely enable the horse summoning option.");
    suspended=true;
    for(int i=0;i<Sites.Length;i++)if(!Read(h,Sites[i],Originals[i].Length).SequenceEqual(Originals[i]))throw new IOException("Horse summoning code changed during launch.");

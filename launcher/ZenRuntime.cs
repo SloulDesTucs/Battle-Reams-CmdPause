@@ -1,4 +1,4 @@
-﻿using System;using System.ComponentModel;using System.Diagnostics;using System.IO;using System.Linq;using System.Runtime.InteropServices;
+using System;using System.ComponentModel;using System.Diagnostics;using System.IO;using System.Linq;using System.Runtime.InteropServices;
 internal static class ZenRuntime {
 	[DllImport("kernel32", SetLastError = true)]
 	private static extern IntPtr VirtualAllocEx(IntPtr h, IntPtr address, UIntPtr size, uint allocation, uint protection);
@@ -60,15 +60,15 @@ internal static class ZenRuntime {
  [DllImport("ntdll")] static extern int NtResumeProcess(IntPtr h);
  class Patch {public int Address;public byte[] Before,After;public Patch(int a,string b,string c){Address=a;Before=Hex(b);After=Hex(c);}}
  static byte[] Hex(string s){return Enumerable.Range(0,s.Length/2).Select(i=>Convert.ToByte(s.Substring(i*2,2),16)).ToArray();}
- static readonly Patch[] Patches={new Patch(0x4f6cfe,"833dac277e0000","39c09090909090"),new Patch(0x4f6e25,"833dac277e0000","39c09090909090"),new Patch(0x4f6fcb,"833dac277e0000","39c09090909090"),new Patch(0x4f71c5,"833dac277e0000","39c09090909090"),new Patch(0x4f77bd,"833dac277e0000","39c09090909090"),new Patch(0x4f7863,"833dac277e0000","39c09090909090"),new Patch(0x538a56,"e8de500200","9090909090"),new Patch(0x53880d,"833dac277e0000","39c09090909090"),new Patch(0x53895c,"833dac277e0000","39c09090909090"),new Patch(0x5387a9,"833dac277e0000","39c09090909090"),new Patch(0x5387d1,"833dac277e0000","39c09090909090"),new Patch(0x53892a,"833dac277e0000","39c09090909090"),new Patch(0x538b04,"833dac277e0000","39c09090909090"),new Patch(0x538139,"833dac277e0000","39c09090909090")};
+ static readonly Patch[] Patches={new Patch(0x4f6db0,"833ddc377e0000","39c09090909090"),new Patch(0x4f6ed7,"833ddc377e0000","39c09090909090"),new Patch(0x4f707d,"833ddc377e0000","39c09090909090"),new Patch(0x4f7277,"833ddc377e0000","39c09090909090"),new Patch(0x4f786f,"833ddc377e0000","39c09090909090"),new Patch(0x4f7915,"833ddc377e0000","39c09090909090"),new Patch(0x538b69,"e851540200","9090909090"),new Patch(0x538920,"833ddc377e0000","39c09090909090"),new Patch(0x538a6f,"833ddc377e0000","39c09090909090"),new Patch(0x5388bc,"833ddc377e0000","39c09090909090"),new Patch(0x5388e4,"833ddc377e0000","39c09090909090"),new Patch(0x538a3d,"833ddc377e0000","39c09090909090"),new Patch(0x538c17,"833ddc377e0000","39c09090909090"),new Patch(0x53824c,"833ddc377e0000","39c09090909090")};
  static byte[] Guard(int address,int site,byte[] original,int delta) {
   var b=new System.Collections.Generic.List<byte>();
   b.Add(0x9c); // preserve flags while testing session state
-  b.AddRange(Hex("833d"));b.AddRange(BitConverter.GetBytes(0x8106ac+delta));b.Add(0);
+  b.AddRange(Hex("833d"));b.AddRange(BitConverter.GetBytes(0x8116dc+delta));b.Add(0);
   b.Add(0x75);int net=b.Count;b.Add(0);
-  b.AddRange(Hex("833d"));b.AddRange(BitConverter.GetBytes(0x7e1870+delta));b.Add(0);
+  b.AddRange(Hex("833d"));b.AddRange(BitConverter.GetBytes(0x7e28a0+delta));b.Add(0);
   b.Add(0x74);int campaign=b.Count;b.Add(0);
-  b.AddRange(Hex("833d"));b.AddRange(BitConverter.GetBytes(0x7e1870+delta));b.Add(2);
+  b.AddRange(Hex("833d"));b.AddRange(BitConverter.GetBytes(0x7e28a0+delta));b.Add(2);
   b.Add(0x75);int mode=b.Count;b.Add(0);
   int single=b.Count;b.Add(0x9d);
   bool call=original.Length==5;
@@ -84,11 +84,11 @@ internal static class ZenRuntime {
   if(!ZenEdition.IsInstalled(folder))throw new IOException("Unsupported Zen Edition executable. No patch applied.");
   game.Refresh();if(!string.Equals(Path.GetFullPath(game.MainModule.FileName),Path.GetFullPath(Program.Exe(folder)),StringComparison.OrdinalIgnoreCase))throw new IOException("The running game does not match the selected Zen installation.");
   int delta=checked(game.MainModule.BaseAddress.ToInt32()-0x400000);IntPtr h=game.Handle;
-  Patch[] active=skipLogos?Patches.Concat(new[]{new Patch(0x4cd6ad,"e8e5f9ffff","9090909090")}).ToArray():Patches;
+  Patch[] active=skipLogos?Patches.Concat(new[]{new Patch(0x4cd714,"e8e5f9ffff","9090909090")}).ToArray():Patches;
   byte[][] originals=new byte[active.Length][];
   for(int i=0;i<active.Length;i++){
    Patch p=active[i];byte[] expected=(byte[])p.Before.Clone();
-   if(expected.Length==7)BitConverter.GetBytes(0x7e27ac+delta).CopyTo(expected,2);
+   if(expected.Length==7)BitConverter.GetBytes(0x7e37dc+delta).CopyTo(expected,2);
    originals[i]=Read(h,p.Address+delta,expected.Length);
    if(!originals[i].SequenceEqual(expected))throw new IOException("Zen code differs from the supported build. No patch applied.");
   }

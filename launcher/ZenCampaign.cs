@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -9,8 +9,8 @@ using System.Runtime.InteropServices;
 internal static class ZenCampaign
 {
  const int Base=0x3e000000;
- static readonly int[] StaticSites={0x4d76ed,0x4d4e16,0x4d7a07,0x4d8931,0x4d881f,0x55fcc0,0x4d828c};
- static readonly byte[][] Originals={Program.Hex("558becff7514"),Program.Hex("51e863fdffff"),Program.Hex("e97385ffff"),Program.Hex("558bec8b4934"),Program.Hex("558becff7520"),Program.Hex("e84afff9ff"),Program.Hex("558becf30f104518")};
+ static readonly int[] StaticSites={0x4d7774,0x4d4e9d,0x4d7a8e,0x4d89b8,0x4d88a6,0x560146,0x4d8313};
+ static readonly byte[][] Originals={Program.Hex("558becff7514"),Program.Hex("51e863fdffff"),Program.Hex("e97585ffff"),Program.Hex("558bec8b4934"),Program.Hex("558becff7520"),Program.Hex("e874fbf9ff"),Program.Hex("558becf30f104518")};
  [DllImport("kernel32", SetLastError=true)] static extern IntPtr VirtualAllocEx(IntPtr h, IntPtr a, UIntPtr n, uint t, uint p);
  [DllImport("kernel32", SetLastError=true)] static extern bool VirtualFreeEx(IntPtr h, IntPtr a, UIntPtr n, uint t);
  [DllImport("kernel32", SetLastError=true)] static extern bool VirtualProtectEx(IntPtr h, IntPtr a, UIntPtr n, uint p, out uint old);

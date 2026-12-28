@@ -1,6 +1,12 @@
+Patch notes v1.18
+=================================
+- Compatibility update for Steam Zen Edition (build 27734847).
+
 Patch notes v1.17
 =================================
 - Compatibility update for Steam Zen Edition (build 27655118).
+- The mod is now open source under the MIT License. 
+The source code is available on GitHub: https://github.com/SloulDesTucs/Battle-Reams-CmdPause
 
 Patch notes v1.16
 =====================

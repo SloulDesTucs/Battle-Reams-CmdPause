@@ -1,4 +1,4 @@
-﻿using System;using System.ComponentModel;using System.Diagnostics;using System.IO;using System.Linq;using System.Reflection;using System.Runtime.InteropServices;using System.Collections.Generic;
+using System;using System.ComponentModel;using System.Diagnostics;using System.IO;using System.Linq;using System.Reflection;using System.Runtime.InteropServices;using System.Collections.Generic;
 internal static class ZenFoundations {
 	[DllImport("kernel32", SetLastError = true)]
 	private static extern IntPtr VirtualAllocEx(IntPtr h, IntPtr address, UIntPtr size, uint allocation, uint protection);
@@ -62,12 +62,12 @@ internal static class ZenFoundations {
  static byte[] Branch(int site,int target,int n){byte[] b=Enumerable.Repeat((byte)0x90,n).ToArray();b[0]=0xe9;BitConverter.GetBytes(target-site-5).CopyTo(b,1);return b;}
  internal static void Enable(Process game){
   const int Base=0x3d000000;int delta=game.MainModule.BaseAddress.ToInt32()-0x400000;IntPtr h=game.Handle;
-  int[] sites={0x58d30c,0x58e606,0x633747,0x633372},targets={Base+0x1000,Base+0x1198,Base+0x11ad,Base+0x1300};
-  int[] originalTargets={0x6ec670,0x5e4da5,0x615dca};byte[][] originals=new byte[4][];byte[][] patches=new byte[4][];
+  int[] sites={0x58d79c,0x58ea97,0x634502,0x63412d},targets={Base+0x1000,Base+0x1198,Base+0x11ad,Base+0x1300};
+  int[] originalTargets={0x6ed550,0x5e537e,0x6165e2};byte[][] originals=new byte[4][];byte[][] patches=new byte[4][];
   for(int i=0;i<4;i++){
-   byte[] expected=i==3?new byte[]{0x50,0x68,0x64,0xef,0x74,0}:new byte[5];
+   byte[] expected=i==3?new byte[]{0x50,0x68,0x74,0xff,0x74,0}:new byte[5];
    if(i<3){expected[0]=0xe8;BitConverter.GetBytes(originalTargets[i]-sites[i]-5).CopyTo(expected,1);}
-   if(i==3)BitConverter.GetBytes(0x74ef64+delta).CopyTo(expected,2);
+   if(i==3)BitConverter.GetBytes(0x74ff74+delta).CopyTo(expected,2);
    originals[i]=Read(h,sites[i]+delta,expected.Length);if(!expected.SequenceEqual(originals[i]))throw new IOException("Zen foundation code differs from the supported build.");
    patches[i]=Branch(sites[i]+delta,targets[i],expected.Length);if(i<3)patches[i][0]=0xe8;
   }
@@ -77,13 +77,13 @@ internal static class ZenFoundations {
   if(VirtualAllocEx(h,(IntPtr)Base,(UIntPtr)(uint)size,0x3000,0x40)!=(IntPtr)Base)throw new IOException("Zen foundation memory is occupied. Restart the game.");
   for(int i=0;i<BitConverter.ToUInt16(b,pe+6);i++){int z=table+40*i,rva=BitConverter.ToInt32(b,z+12),n=BitConverter.ToInt32(b,z+16),offset=BitConverter.ToInt32(b,z+20);if(n>0)Write(h,Base+rva,b.Skip(offset).Take(n).ToArray());}
   Write(h,Base+0x4000,BitConverter.GetBytes(game.MainModule.BaseAddress.ToInt32()));
-  Write(h,Base+0x4010,BitConverter.GetBytes(0x5e4da5+delta));Write(h,Base+0x4014,BitConverter.GetBytes(0x615dca+delta));
+  Write(h,Base+0x4010,BitConverter.GetBytes(0x5e537e+delta));Write(h,Base+0x4014,BitConverter.GetBytes(0x6165e2+delta));
   // The new engine branches around a failure block on visible ground.
   // Bypass that block only during the explicit paused placement call.
   byte[] fog=Program.Hex("9c833d0440003d00750c9d506800000000e9000000009de900000000");
-  BitConverter.GetBytes(0x74ef64+delta).CopyTo(fog,13);
-  BitConverter.GetBytes(0x633378+delta-(Base+0x1300+22)).CopyTo(fog,18);
-  BitConverter.GetBytes(0x63338a+delta-(Base+0x1300+28)).CopyTo(fog,24);
+  BitConverter.GetBytes(0x74ff74+delta).CopyTo(fog,13);
+  BitConverter.GetBytes(0x634133+delta-(Base+0x1300+22)).CopyTo(fog,18);
+  BitConverter.GetBytes(0x634145+delta-(Base+0x1300+28)).CopyTo(fog,24);
   Write(h,Base+0x1300,fog);
   if(NtSuspendProcess(h)<0)throw new IOException("Cannot safely install Zen foundations.");int attempted=-1;
   try{for(int i=0;i<4;i++){if(!Read(h,sites[i]+delta,originals[i].Length).SequenceEqual(originals[i]))throw new IOException("Zen code changed during patching.");attempted=i;Write(h,sites[i]+delta,patches[i]);}}
